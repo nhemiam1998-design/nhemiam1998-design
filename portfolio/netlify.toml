@@ -1,0 +1,5 @@
+# Netlify reads this file from the base directory (portfolio).
+# The publish directory is relative to it, so "." means this folder.
+[build]
+  publish = "."
+  command = ""

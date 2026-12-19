@@ -13,4 +13,4 @@ to `main` that changes this folder updates the live site. Settings:
 - Branch: `main`
 - Base directory: `portfolio`
 - Build command: (leave empty)
-- Publish directory: `portfolio`
+- Publish directory: set by `netlify.toml` here (".", this folder)
