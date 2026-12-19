@@ -7,8 +7,8 @@ Source of Nhemia Mapanda's portfolio: https://nhemia-mapanda.netlify.app
 
 ## Deploys
 
-Hosted on Netlify (project `nhemia-mapanda`). To make every push update the live
-site, link the Netlify project to this repository with:
+Hosted on Netlify (project `nhemia-mapanda`), linked to this repository: every push
+to `main` that changes this folder updates the live site. Settings:
 
 - Branch: `main`
 - Base directory: `portfolio`
