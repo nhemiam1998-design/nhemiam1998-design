@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhemia Mapanda portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a telecommunications and network engineer. Visitors read the professional summary, a list of network services offered, work experience timeline, key projects, technical skills, education and certifications, and find contact details. It opens with an illustrated night scene of a radio tower, satellite dish and wireless links over hills. Also known as a CV site, resume page or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08141f);
+--ink:light-dark(#0d1b2a,#e8eef4);
+--soft:light-dark(#4a5a6b,#a6b4c2);
+--line:light-dark(#dbe3ea,#1d3346);
+--panel:light-dark(#eef4f9,#0e2232);
+--deep:#0b2f4d;
+--sky:#8fd3ff;
+--acc:light-dark(#e0402f,#ff6b5b);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+h3{font-size:20px;line-height:1.25}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+img,svg{max-width:100%}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px;white-space:nowrap}
+nav b i{font-style:normal;color:var(--sky)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#d6e6f3}
+.links a:hover,.links a:focus-visible{background:#ffffff1a;color:#fff;outline:none}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;padding-top:clamp(32px,5vw,64px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:14px}
+.role{font-size:clamp(18px,2vw,22px);color:var(--sky);font-weight:500;margin:0 0 20px;font-family:"Space Grotesk",sans-serif}
+.who{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px);margin-bottom:14px}
+.who img{width:clamp(96px,12vw,140px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--sky);flex:none}
+.who h1{margin:0}
+.hero p.sum{color:#d6e6f3;max-width:60ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:clamp(32px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid #ffffff40;color:#fff}
+.btn.main{background:var(--acc);border-color:var(--acc)}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.loc{display:block;width:100%;font-size:15px;color:#a9c4da}
+.art{align-self:end;line-height:0}
+.art svg{width:100%;height:auto;display:block;border-radius:16px 16px 0 0}
+.blink{animation:bl 2.4s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
+.wave{animation:wv 3s infinite;transform-origin:center}
+@keyframes wv{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
+
+/* figures */
+.figs{background:var(--acc);color:#fff;padding:28px max(5vw,16px)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.figs div strong{display:block;font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif}
+.figs div span{font-size:15px;opacity:.95}
+
+/* experience */
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.when{color:var(--soft);font-size:15px}
+.when b{display:block;color:var(--acc);font-size:15px;margin-bottom:4px}
+.job h3 small{display:block;font:500 16px Inter,sans-serif;color:var(--soft);margin-top:6px}
+.job ul{margin:14px 0 0;padding-left:20px}
+.job li{margin-bottom:6px;max-width:75ch}
+
+/* services */
+.lead{color:var(--soft);max-width:65ch;margin:-12px 0 28px}
+.sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.sv article{padding:22px 24px 24px 0;border-bottom:1px solid var(--line)}
+.sv article:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.sv h3{font-size:19px;margin-bottom:8px}
+.sv h3 span{color:var(--acc);margin-right:8px}
+.sv p{margin:0;color:var(--soft);font-size:15px}
+.ask{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:32px;padding:24px 28px;border-radius:14px;background:var(--deep);color:#fff}
+.ask b{display:block;font:600 22px/1.2 "Space Grotesk",sans-serif}
+.ask span{color:#a9c4da}
+/* projects */
+.proj{background:var(--panel)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card svg{height:72px;width:auto}
+.card .yr{color:var(--acc);font-weight:600;font-size:14px}
+.card p{margin:0;color:var(--soft)}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--panel)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.sk h3{font-size:18px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.sk .tags span{background:var(--panel);font-size:14px;padding:6px 12px}
+
+/* education */
+.edu{background:var(--deep);color:#fff}
+.edu h2{color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps li{position:relative;padding:0 0 24px 32px}
+.steps li::before{content:"";position:absolute;left:5px;top:10px;bottom:-6px;width:2px;background:#ffffff30}
+.steps li:last-child::before{display:none}
+.steps li::after{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--sky)}
+.steps li.now::after{background:var(--acc);box-shadow:0 0 0 4px #ff6b5b40}
+.steps b{display:block;font-size:17px}
+.steps span{color:#a9c4da;font-size:15px}
+.steps em{display:block;color:#d6e6f3;font-size:15px;margin-top:6px;font-style:normal}
+.cert{background:#ffffff12;border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.cert b{display:block;font-size:17px}
+.cert span{color:#a9c4da;font-size:15px}
+.edu h3{font-size:22px;margin-bottom:20px;color:var(--sky)}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:var(--soft);max-width:55ch}
+.rows{display:grid;gap:10px}
+.rows div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;padding:14px 18px;border-radius:12px;background:var(--panel)}
+.rows span{color:var(--soft);font-size:14px}
+.rows a,.rows strong{font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.copy{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+
+@media(max-width:900px){
+ .hero .wrap,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cta{padding-bottom:8px}
+}
+@media(max-width:900px){.sv{grid-template-columns:minmax(0,1fr)}.sv article,.sv article:not(:nth-child(3n+1)){padding:20px 0;border-left:0}}
+@media(max-width:640px){
+ .job{grid-template-columns:minmax(0,1fr);gap:8px}
+ .skills{grid-template-columns:minmax(0,1fr)}
+ nav b{display:none}.links{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <b>Nhemia <i>Mapanda</i></b>
+ <div class="links">
+  <a href="#about">About</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+ </div>
+</div></nav>
+
+<header class="band hero" id="about"><div class="wrap">
+ <div>
+  <div class="who"><img src="photo.jpg" alt="Nhemia Mapanda" width="260" height="260"><h1>Nhemia Mapanda</h1></div>
+  <p class="role">Telecommunications &amp; Network Engineer · AI &amp; Network Automation</p>
+  <p class="sum">I design and run resilient ISP, enterprise and institutional networks on Cisco, MikroTik and Ubiquiti UniFi equipment: multi-WAN Starlink backhaul, secure VPNs, fibre and DWDM transmission, and wireless distribution. I also write the Python that watches over them, from SNMP telemetry and automated alerts to machine-learning traffic classification.</p>
+  <div class="cta">
+   <a class="btn main" href="#contact">Get in touch</a>
+   <a class="btn" href="https://linkedin.com/in/nhemia-mapanda-906338225" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="btn" href="#services">Hire me</a>
+   <span class="loc">Based in Harare, Zimbabwe</span>
+  </div>
+ </div>
+ <div class="art" aria-label="Illustration: a radio tower and a satellite dish on a hill at night, sending wireless links to homes below while a satellite passes overhead">
+  <svg viewBox="0 0 640 440" role="img">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2f4d"/><stop offset="1" stop-color="#1b5a86"/></linearGradient>
+    <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4f73"/><stop offset="1" stop-color="#163d5b"/></linearGradient>
+    <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3350"/><stop offset="1" stop-color="#0a2740"/></linearGradient>
+    <linearGradient id="dish" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8fb"/><stop offset="1" stop-color="#b9c9d6"/></linearGradient>
+   </defs>
+   <rect width="640" height="440" fill="url(#sky)"/>
+   <!-- stars -->
+   <g fill="#ffffff">
+    <circle cx="40" cy="40" r="1.4"/><circle cx="120" cy="90" r="1"/><circle cx="210" cy="30" r="1.6"/><circle cx="300" cy="70" r="1"/><circle cx="380" cy="24" r="1.2"/><circle cx="560" cy="60" r="1.5"/><circle cx="610" cy="130" r="1"/><circle cx="90" cy="160" r="1"/><circle cx="470" cy="110" r="1"/>
+   </g>
+   <!-- satellite -->
+   <g transform="translate(470 58) rotate(-18)">
+    <rect x="-38" y="-7" width="26" height="14" fill="#5fa8d8"/><rect x="12" y="-7" width="26" height="14" fill="#5fa8d8"/>
+    <path d="M-38 0h76" stroke="#2b6c99" stroke-width="1"/>
+    <rect x="-10" y="-9" width="20" height="18" rx="3" fill="#dfe9f1"/><rect x="-10" y="2" width="20" height="7" rx="2" fill="#9fb4c4"/>
+    <circle cx="0" cy="-12" r="2.5" fill="#ff6b5b" class="blink"/>
+   </g>
+   <!-- downlink beam -->
+   <path d="M466 72 L392 240 L420 244 Z" fill="#8fd3ff" opacity=".12"/>
+   <!-- far hills -->
+   <path d="M0 300 C90 250 170 270 250 290 C340 240 440 230 640 280 V440 H0Z" fill="url(#hillA)" opacity=".9"/>
+   <!-- near hill -->
+   <path d="M0 360 C120 330 200 300 300 290 C400 280 470 300 640 350 V440 H0Z" fill="url(#hillB)"/>
+   <path d="M0 440 V400 C150 380 330 395 640 420 V440Z" fill="#07203a"/>
+   <!-- tower -->
+   <g stroke="#e6eef5" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M262 292 L292 92 L322 292"/>
+    <path d="M270 240 L314 240 M276 196 L308 196 M282 152 L302 152 M286 120 L298 120"/>
+    <path d="M270 240 L308 196 M314 240 L276 196 M276 196 L302 152 M308 196 L282 152"/>
+   </g>
+   <path d="M292 92 V66" stroke="#e6eef5" stroke-width="3"/>
+   <circle cx="292" cy="62" r="4.5" fill="#ff6b5b" class="blink"/>
+   <!-- sector antennas -->
+   <rect x="270" y="104" width="9" height="30" rx="2" fill="#f4f8fb"/><rect x="305" y="104" width="9" height="30" rx="2" fill="#f4f8fb"/>
+   <rect x="270" y="104" width="4" height="30" fill="#c5d4df"/><rect x="305" y="104" width="4" height="30" fill="#c5d4df"/>
+   <!-- dish -->
+   <g transform="translate(392 262)">
+    <path d="M0 0 L10 30" stroke="#b9c9d6" stroke-width="4"/>
+    <ellipse cx="0" cy="-6" rx="24" ry="12" transform="rotate(-25)" fill="url(#dish)"/>
+    <ellipse cx="0" cy="-6" rx="24" ry="12" transform="rotate(-25)" fill="none" stroke="#8aa2b5" stroke-width="1.5"/>
+    <rect x="-2" y="26" width="28" height="8" rx="2" fill="#163d5b"/>
+   </g>
+   <!-- links to homes -->
+   <g stroke="#8fd3ff" stroke-width="2" stroke-dasharray="5 7" fill="none" opacity=".85">
+    <path d="M276 118 Q170 180 96 330"/>
+    <path d="M310 118 Q440 190 540 350"/>
+    <path d="M276 128 Q220 250 196 362"/>
+   </g>
+   <!-- radio waves -->
+   <g fill="none" stroke="#8fd3ff" stroke-width="2.5" stroke-linecap="round">
+    <path class="wave" d="M254 108 a24 24 0 0 0 0 30"/><path class="wave" d="M330 108 a24 24 0 0 1 0 30" style="animation-delay:.6s"/>
+    <path class="wave" d="M242 100 a38 38 0 0 0 0 46" style="animation-delay:1.2s"/><path class="wave" d="M342 100 a38 38 0 0 1 0 46" style="animation-delay:1.8s"/>
+   </g>
+   <!-- homes -->
+   <g>
+    <g transform="translate(78 328)"><path d="M0 18 L18 2 L36 18 V40 H0Z" fill="#e6eef5"/><path d="M18 2 L36 18 V40 H18Z" fill="#b9c9d6"/><rect x="8" y="22" width="8" height="8" fill="#ffd27a"/><rect x="22" y="30" width="7" height="10" fill="#163d5b"/><path d="M18 2 V-8" stroke="#e6eef5" stroke-width="2"/><rect x="14" y="-14" width="8" height="6" rx="1" fill="#f4f8fb"/></g>
+    <g transform="translate(180 356)"><path d="M0 16 L16 2 L32 16 V34 H0Z" fill="#e6eef5"/><path d="M16 2 L32 16 V34 H16Z" fill="#b9c9d6"/><rect x="6" y="19" width="7" height="7" fill="#ffd27a"/></g>
+    <g transform="translate(522 344)"><rect x="0" y="6" width="56" height="34" fill="#e6eef5"/><rect x="28" y="6" width="28" height="34" fill="#b9c9d6"/><rect x="6" y="14" width="8" height="8" fill="#ffd27a"/><rect x="18" y="14" width="8" height="8" fill="#ffd27a"/><rect x="36" y="14" width="8" height="8" fill="#ffd27a"/><rect x="-2" y="0" width="60" height="7" fill="#9fb4c4"/><path d="M14 0 V-10" stroke="#e6eef5" stroke-width="2"/><rect x="10" y="-16" width="8" height="6" rx="1" fill="#f4f8fb"/></g>
+   </g>
+   <!-- labels -->
+   <g font-family="Inter,sans-serif" font-size="13" fill="#d6e6f3">
+    <text x="336" y="84">Core site</text>
+    <text x="410" y="318">Starlink</text>
+    <text x="30" y="306">Homes</text>
+    <text x="630" y="318" text-anchor="end">SME client</text>
+   </g>
+  </svg>
+ </div>
+</div></header>
+
+<section class="figs" aria-label="At a glance"><div class="wrap">
+ <div><strong>7+ yrs</strong><span>in telecoms and networking, since 2019</span></div>
+ <div><strong>5</strong><span>roles, from TelOne to founding an ISP</span></div>
+ <div><strong>70+</strong><span>workstations supported on a secure intranet</span></div>
+ <div><strong>BSc</strong><span>Telecommunications Engineering, MSU, 2026</span></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+ <h2>Experience</h2>
+ <div id="jobs"></div>
+</div></section>
+
+<section class="band svc" id="services"><div class="wrap">
+ <h2>Services</h2>
+ <p class="lead">Through KANDYconnect / Power Button Networking Solutions I design, install and support networks for homes, SMEs, schools and organisations in and around Harare.</p>
+ <div class="sv" id="sv"></div>
+ <div class="ask"><div><b>Need a network built or fixed?</b><span>Tell me about your site and I'll come back with a plan and a quote.</span></div><a class="btn main" href="#contact">Request a quote</a></div>
+</div></section>
+
+<section class="band proj" id="projects"><div class="wrap">
+ <h2>Key projects</h2>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <h2>Skills</h2>
+ <div class="skills" id="sk"></div>
+</div></section>
+
+<section class="band edu" id="education"><div class="wrap two">
+ <div>
+  <h2>Education</h2>
+  <ol class="steps" id="edu"></ol>
+ </div>
+ <div>
+  <h3>Certifications</h3>
+  <div class="cert"><b>Cisco Certified CyberOps Associate</b><span>Cisco</span></div>
+  <div class="cert"><b>Cisco Certified Network Associate (CCNA)</b><span>Cisco · 2021 – 2024</span></div>
+  <div class="cert"><b>Rigging and Heights Safety</b><span>2021</span></div>
+ </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <div>
+  <h2>Let's build your network</h2>
+  <p>Open to network engineering roles, ISP and enterprise network projects, Starlink and multi-WAN deployments, and network automation work. References are available on request.</p>
+ </div>
+ <div class="rows">
+  <div><span>Email</span><strong id="em">nhemiam1998@gmail.com</strong><button class="copy" data-c="em">Copy</button></div>
+  <div><span>Phone / WhatsApp</span><strong id="ph">+263 784 202 778</strong><button class="copy" data-c="ph">Copy</button></div>
+  <div><span>LinkedIn</span><a href="https://linkedin.com/in/nhemia-mapanda-906338225" target="_blank" rel="noopener">nhemia-mapanda</a></div>
+  <div><span>Location</span><strong>Harare, Zimbabwe</strong></div>
+ </div>
+</div></section>
+
+<footer>© 2026 Nhemia Mapanda · Telecommunications &amp; Network Engineer</footer>
+
+<script>
+{
+const jobs=[
+ {t:"Founder & Lead Network Engineer",o:"KANDYconnect / Power Button Networking Solutions",w:"Sep 2025 – present",now:1,b:[
+  "Architected and deployed a resilient commercial wireless ISP and enterprise network serving peri-urban communities and SMEs.",
+  "Engineered dual-Starlink multi-WAN PCC load balancing with CAKE QoS on MikroTik core routers to maximise throughput and eliminate bufferbloat.",
+  "Deployed end-to-end wireless distribution with TP-Link Omada SDN switches and access points, TP-Link Pharos CPEs and Ubiquiti airMAX sector and CPE links.",
+  "Integrated captive-portal authentication with mobile-money micro-voucher billing (EcoCash and OneMoney) for flexible customer onboarding.",
+  "For Aganang Group, worked with a UniFi Dream Machine Pro gateway, UniFi switches and UniFi access points, and designed a site-to-multi-site VPN with subnet routing for cross-branch VoIP IPBX registration and server access.",
+  "Built Python SNMP/SSH telemetry monitors with Telegram and WhatsApp alerting to detect link degradation and automate fault recovery."]},
+ {t:"Network Technician",o:"Zimbabwe National Army",w:"Jul 2022 – present",now:1,b:[
+  "Administer and maintain mission-critical intranet infrastructure with high availability across secure institutional networks.",
+  "Configure and manage encrypted IPsec and L2TP VPNs for secure inter-site communication.",
+  "Configure and maintain Cisco routers and switches, and diagnose and repair network, server and transport equipment, including DWDM systems, down to component level.",
+  "Support intranet, Active Directory, internal SharePoint and offline mail services for 70+ workstations.",
+  "Optimise long-distance fibre transmission using Wireshark packet analysis and optical test tools."]},
+ {t:"Practical Networking Instructor (part-time)",o:"Zimbabwe National Army School of IT",w:"Feb 2023 – present",now:1,b:[
+  "Teach certificate-level lab courses in networking fundamentals, IP addressing, subnetting, VLANs and dynamic routing (OSPF, EIGRP).",
+  "Train technical personnel on optical transmission, satellite connectivity (Starlink Business, Priority and Community Gateway) and tactical network deployment."]},
+ {t:"Contract Network Technician",o:"Zimbabwe National Defence University",w:"Aug 2025 – Nov 2025",b:[
+  "Designed and deployed a Starlink-powered campus LAN with MikroTik core routing and structured bandwidth management."]},
+ {t:"Telecommunications & Network Technician Intern",o:"TelOne Zimbabwe, Mutare",w:"May 2019 – Jun 2020",b:[
+  "Deployed, spliced and maintained GPON and fibre access networks, underground copper and fibre cabling, and ADSL and landline infrastructure.",
+  "Installed and aligned VSAT terminals and microwave radio links for remote enterprise connectivity.",
+  "Led installation and termination of 50+ telephone extension lines at Mutare Polytechnic College and assisted LAN/WAN planning for corporate clients."]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div class="when">${j.now?'<b>Current</b>':''}${j.w}</div><div><h3>${j.t}<small>${j.o}</small></h3><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+
+const sv=[
+ ['Wireless internet (WISP)','Reliable internet for homes and small businesses over point-to-point and point-to-multipoint radio links, with fair bandwidth sharing.'],
+ ['Starlink & multi-WAN setup','Starlink Business and Enterprise installs, dual-link load balancing and failover on MikroTik, UniFi or Cisco, with CAKE QoS to stop lag under load.'],
+ ['Office & campus networks','Structured LANs routed on Cisco, MikroTik or a UniFi Dream Machine, with managed UniFi or TP-Link Omada switches and Wi-Fi access points, VLANs and guest networks.'],
+ ['Branch VPNs & remote access','Secure site-to-site and site-to-multi-site VPNs (IPsec and others) so branches share servers, VoIP phone systems and files.'],
+ ['Hotspots & mobile-money billing','Captive-portal Wi-Fi with vouchers paid by EcoCash or OneMoney, for shops, lodges, campuses and communities.'],
+ ['Monitoring & automation','Python monitoring that watches your links around the clock and alerts you on WhatsApp or Telegram before users notice.'],
+ ['Fibre & transmission','Fibre and GPON installation, splicing and OTDR testing, plus microwave and VSAT links for remote sites.'],
+ ['Solar-powered connectivity','Off-grid solar and battery design that keeps network sites and rural hotspots online through power cuts.'],
+ ['Training & support','Hands-on networking training for teams, and ongoing support contracts to keep your network healthy.']
+];
+document.getElementById('sv').innerHTML=sv.map(([h,d],i)=>`<article><h3><span>›</span>${h}</h3><p>${d}</p></article>`).join('');
+
+const ic={
+ vpn:`<svg viewBox="0 0 120 72" aria-hidden="true"><rect x="2" y="6" width="116" height="60" rx="8" fill="var(--panel)"/><path d="M60 36 L22 20 M60 36 L22 54 M60 36 L98 20 M60 36 L98 54" stroke="#8fd3ff" stroke-width="2.5" stroke-dasharray="4 4"/><rect x="48" y="26" width="24" height="20" rx="4" fill="var(--acc)"/><path d="M55 33 h10 M55 39 h10" stroke="#fff" stroke-width="2"/><rect x="10" y="13" width="22" height="14" rx="3" fill="#1b5a86"/><rect x="10" y="47" width="22" height="14" rx="3" fill="#1b5a86"/><rect x="88" y="13" width="22" height="14" rx="3" fill="#1b5a86"/><rect x="88" y="47" width="22" height="14" rx="3" fill="#1b5a86"/></svg>`,
+ isp:`<svg viewBox="0 0 120 72" aria-hidden="true"><rect x="2" y="6" width="116" height="60" rx="8" fill="var(--panel)"/><path d="M46 60 L56 16 L66 60 M50 44 H62 M53 30 H59" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="56" cy="13" r="3" fill="var(--acc)"/><path d="M44 18 a14 14 0 0 0 0 16 M68 18 a14 14 0 0 1 0 16" fill="none" stroke="#8fd3ff" stroke-width="2.5"/><path d="M10 60 L24 48 L38 60Z M80 60 L94 48 L108 60Z" fill="#1b5a86"/><ellipse cx="94" cy="24" rx="10" ry="5" transform="rotate(-25 94 24)" fill="#1b5a86"/></svg>`,
+ tel:`<svg viewBox="0 0 120 72" aria-hidden="true"><rect x="2" y="6" width="116" height="60" rx="8" fill="var(--panel)"/><rect x="12" y="18" width="30" height="38" rx="3" fill="#1b5a86"/><g fill="#8fd3ff"><rect x="17" y="24" width="20" height="3"/><rect x="17" y="31" width="20" height="3"/><rect x="17" y="38" width="20" height="3"/><rect x="17" y="45" width="20" height="3"/></g><path d="M42 26 C60 26 60 20 78 20 M42 33 C60 33 62 36 78 36 M42 40 C60 40 60 52 78 52" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="M84 14 h18 a4 4 0 0 1 4 4 v6 h-26 v-6 a4 4 0 0 1 4-4z M80 30 h26 v12 h-26z M80 46 h26 v12 h-26z" fill="var(--ink)" opacity=".85"/></svg>`
+};
+const proj=[
+ {i:'vpn',y:'Client project · KANDYconnect',t:'Aganang Group: UniFi network and site-to-multi-site VPN',d:'Connected Aganang Group\u2019s branches into one secure network so every site shares the same phone system and business servers.',l:['UniFi Dream Machine Pro as the gateway, with UniFi switches and UniFi access points','Site-to-multi-site VPN with subnet routing between the branches','Cross-branch VoIP: branch phones register to the central IPBX over the VPN','Secure access to enterprise servers from every branch'],g:['UniFi Dream Machine Pro','UniFi switches & APs','Site-to-multi-site VPN','VoIP / IPBX']},
+ {i:'isp',y:'Sep 2025 \u2013 present · founder',t:'KANDYconnect: commercial wireless ISP',d:'Built and run a wireless internet service for peri-urban communities and small businesses around Harare.',l:['Dual-Starlink backhaul with PCC multi-WAN load balancing on MikroTik core routers','CAKE QoS to keep speeds fair and remove bufferbloat at peak hours','Distribution over TP-Link Omada SDN switches and access points, TP-Link Pharos CPEs and Ubiquiti airMAX sector and CPE links','Captive-portal sign-in with EcoCash and OneMoney micro-vouchers','Python SNMP/SSH monitoring with Telegram and WhatsApp alerts and automated fault recovery'],g:['MikroTik','Starlink','CAKE QoS','Omada','airMAX','EcoCash billing','Python']},
+ {i:'tel',y:'2019 \u2013 2020 · TelOne Zimbabwe, Mutare',t:'Mutare Polytechnic College: 50+ telephone extension lines',d:'As a TelOne technician intern, led the installation of the college\u2019s telephone extension network.',l:['Led installation and termination of more than 50 telephone extension lines','Delivered as part of TelOne\u2019s copper, fibre and ADSL access work across Mutare'],g:['Telephony','Copper cabling','Termination','TelOne']}
+];
+document.getElementById('cards').innerHTML=proj.map(p=>`<article class="card">${ic[p.i]}<span class="yr">${p.y}</span><h3>${p.t}</h3><p>${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${p.g.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+
+const sk=[
+ ['Routing, switching & architecture',['Cisco routers & switches','MikroTik RouterOS','UniFi Dream Machine Pro','UniFi switches & access points','PCC multi-WAN load balancing','CAKE & PCQ shaping','802.3ad LACP bonding','OSPF','EIGRP','BGP','VLANs','STP','DHCP','DNS']],
+ ['Wireless, satellite & transmission',['Starlink Enterprise','Multi-WAN backhaul','TP-Link Omada SDN','TP-Link Pharos','Ubiquiti airMAX','PtP & PtMP RF links','DWDM','GPON','Fibre optics','VSAT','Microwave']],
+ ['Security & VPNs',['IPsec site-to-site','L2TP','Site-to-multi-site VPN & subnet routing','Firewall hardening','Captive portal & billing']],
+ ['AI, automation & software',['Python','PySNMP','Paramiko','Pandas','NumPy','Scikit-learn','Streamlit','Node.js','TypeScript','Prisma ORM','PowerShell','Linux (Ubuntu, QEMU)','WhatsApp & Telegram bots']],
+ ['Systems & diagnostics',['Windows Server','Active Directory','SharePoint','Mail server admin','Wireshark','RouterOS Torch','OTDR testing','DSL testing']],
+ ['Project management',['Logframes','Results-based management','Critical path scheduling','Stakeholder analysis','Off-grid solar sizing','Hybrid infrastructure planning']]
+];
+document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div class="sk"><h3>${h}</h3><div class="tags">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const edu=[
+ {n:1,t:'Diploma in Project Management',s:'Zimbabwe National Defence University · 2026, in progress'},
+ {t:'BSc Honours, Telecommunications Engineering',s:'Midlands State University · graduated August 2026',e:'Dissertation: Intelligent Traffic Classification & Bandwidth Prioritization in Local Area Networks'},
+ {t:'Diploma in Telecommunications Engineering',s:'TelOne Centre for Learning · 2017 – 2020'},
+ {t:'Advanced Level (ZIMSEC)',s:'Mutare Teachers Training College · 2015 – 2016',e:'Mathematics, Economics, Business Studies'},
+ {t:'Ordinary Level (ZIMSEC)',s:'Marange High School · 2014 · 7 passes'}
+];
+document.getElementById('edu').innerHTML=edu.map(x=>`<li class="${x.n?'now':''}"><b>${x.t}</b><span>${x.s}</span>${x.e?`<em>${x.e}</em>`:''}</li>`).join('');
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent);b.textContent='Copied'}catch(e){b.textContent='Select to copy'}
+ setTimeout(()=>b.textContent='Copy',1800);
+}));
+}
+</script>
+</body>
+</html>
